@@ -1,0 +1,6 @@
+# Gerado por 06-vector-database/indexar.js
+database.json
+
+node_modules/
+.DS_Store
+.env
