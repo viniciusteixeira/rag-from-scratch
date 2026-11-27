@@ -116,3 +116,7 @@ node 06-vector-database/buscar.js "Quero recuperar jogadores que pararam de apos
 - [nomic-embed-text](https://ollama.com/library/nomic-embed-text) e seus prefixos de tarefa
 - Cormack, Clarke & Büttcher, *Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods* (2009)
 - [pgvector](https://github.com/pgvector/pgvector)
+
+## Licença
+
+[MIT](LICENSE)

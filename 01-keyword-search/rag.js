@@ -23,9 +23,8 @@ const documents = [
   
   function search(query) {
     const stopWords = ["o", "a", "os", "as", "qual", "de", "do", "da"];
-    const words = query
-      .toLowerCase()
-      .match(/\p{L}+/gu).filter(word => !stopWords.includes(word)) || [];
+    const words = (query.toLowerCase().match(/\p{L}+/gu) || [])
+      .filter(word => !stopWords.includes(word));
   
     return documents
       .map(doc => {
