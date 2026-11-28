@@ -1,0 +1,68 @@
+[
+  {
+    "id": "q01-reativacao",
+    "question": "Quero recuperar jogadores que pararam de apostar",
+    "expectedAnswer": "Clientes inativos recebem campanhas de reativação.",
+    "relevant": [{ "source": "corpus-base/doc-5" }]
+  },
+  {
+    "id": "q02-deposito-minimo",
+    "question": "Qual o valor mínimo para depositar?",
+    "expectedAnswer": "O depósito mínimo é de 20 reais.",
+    "relevant": [
+      { "source": "corpus-base/doc-2" },
+      { "source": "15-ingestion-pipeline/documentos/politica-fidelidade.pdf", "pagina": 2 }
+    ]
+  },
+  {
+    "id": "q03-prazo-saque",
+    "question": "Quanto tempo demora um saque?",
+    "expectedAnswer": "Os saques são processados em até 24 horas.",
+    "relevant": [
+      { "source": "corpus-base/doc-4" },
+      { "source": "15-ingestion-pipeline/documentos/politica-fidelidade.pdf", "pagina": 2 }
+    ]
+  },
+  {
+    "id": "q04-cashback-vip",
+    "question": "Como funciona o cashback VIP?",
+    "expectedAnswer": "Clientes VIP recebem cashback de 10%.",
+    "relevant": [
+      { "source": "corpus-base/doc-1" },
+      { "source": "15-ingestion-pipeline/documentos/politica-fidelidade.pdf", "pagina": 1 }
+    ]
+  },
+  {
+    "id": "q05-beneficios-premium",
+    "question": "Quais benefícios existem para jogadores premium?",
+    "expectedAnswer": "Jogadores premium possuem benefícios exclusivos.",
+    "relevant": [
+      { "source": "corpus-base/doc-3" },
+      { "source": "15-ingestion-pipeline/documentos/politica-fidelidade.pdf", "pagina": 1 }
+    ]
+  },
+  {
+    "id": "q06-creditacao-cashback",
+    "question": "Quando o cashback é creditado?",
+    "expectedAnswer": "O crédito de cashback ocorre toda segunda-feira até as 12h.",
+    "relevant": [{ "source": "15-ingestion-pipeline/documentos/politica-fidelidade.pdf", "pagina": 1 }]
+  },
+  {
+    "id": "q07-prazo-saque-faq",
+    "question": "Em quanto tempo o apostador recebe o dinheiro do saque na conta?",
+    "expectedAnswer": "Os apostadores recebem o saque na conta em no máximo 120 minutos do pedido.",
+    "relevant": [{ "source": "10-pdf-chunking/documentos/faq-apostas.pdf", "pagina": 8 }]
+  },
+  {
+    "id": "q08-localizacao",
+    "question": "Com que frequência a localização do apostador deve ser verificada?",
+    "expectedAnswer": "A localização deve ser verificada antes da primeira aposta e novamente a cada 30 minutos.",
+    "relevant": [{ "source": "10-pdf-chunking/documentos/faq-apostas.pdf", "pagina": 9 }]
+  },
+  {
+    "id": "q09-rifas",
+    "question": "Rifas são permitidas no Brasil?",
+    "expectedAnswer": "Não, por lei as rifas são proibidas, exceto sorteios beneficentes autorizados.",
+    "relevant": [{ "source": "10-pdf-chunking/documentos/faq-apostas.pdf", "pagina": 11 }]
+  }
+]
