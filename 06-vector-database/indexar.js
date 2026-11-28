@@ -1,8 +1,9 @@
 const fs = require("fs/promises");
 const path = require("path");
 
-const MODEL = "nomic-embed-text";
-const URL = "http://localhost:11434/api/embed";
+const MODEL = process.env.OLLAMA_EMBED_MODEL || "nomic-embed-text";
+const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || "http://localhost:11434";
+const URL = `${OLLAMA_BASE_URL}/api/embed`;
 
 async function gerarEmbeddings(textos) {
   const resposta = await fetch(URL, {
@@ -56,4 +57,8 @@ async function indexar() {
   console.log(`${database.length} documentos armazenados.`);
 }
 
-indexar().catch(console.error);
+if (require.main === module) {
+  indexar().catch(console.error);
+}
+
+module.exports = { indexar, gerarEmbeddings };

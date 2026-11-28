@@ -1,8 +1,9 @@
 const fs = require("fs/promises");
 const path = require("path");
 
-const MODEL = "nomic-embed-text";
-const URL = "http://localhost:11434/api/embed";
+const MODEL = process.env.OLLAMA_EMBED_MODEL || "nomic-embed-text";
+const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || "http://localhost:11434";
+const URL = `${OLLAMA_BASE_URL}/api/embed`;
 
 async function gerarEmbedding(texto) {
   const resposta = await fetch(URL, {
@@ -44,9 +45,19 @@ function similaridadeCosseno(a, b) {
 async function buscar(pergunta, limite = 3) {
   const arquivo = path.join(__dirname, "database.json");
 
-  const database = JSON.parse(
-    await fs.readFile(arquivo, "utf8")
-  );
+  let conteudo;
+  try {
+    conteudo = await fs.readFile(arquivo, "utf8");
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      throw new Error(
+        `Índice não encontrado em ${arquivo}. Execute primeiro: node 06-vector-database/indexar.js`
+      );
+    }
+    throw err;
+  }
+
+  const database = JSON.parse(conteudo);
 
   const vetorPergunta = await gerarEmbedding(
     `search_query: ${pergunta}`
@@ -82,4 +93,8 @@ async function main() {
   );
 }
 
-main().catch(console.error);
+if (require.main === module) {
+  main().catch(console.error);
+}
+
+module.exports = { buscar, gerarEmbedding, similaridadeCosseno };
