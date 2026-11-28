@@ -1,0 +1,38 @@
+{
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pdfjs-dist": "^3.11.174",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "name": "rag-from-scratch",
+  "version": "1.0.0",
+  "description": "RAG built from scratch with Node.js: lexical search, vectors, pgvector, reranking, streaming, evaluation and a production API",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --import tsx --test \"tests/*.test.js\" \"19-production-rag/test/*.test.ts\"",
+    "typecheck": "tsc -p 19-production-rag/tsconfig.json",
+    "build:api": "tsc -p 19-production-rag/tsconfig.build.json",
+    "api": "tsx 19-production-rag/src/server.ts",
+    "start": "node 19-production-rag/dist/server.js",
+    "db:up": "docker compose -f 14-pgvector/docker-compose.yml up -d",
+    "db:down": "docker compose -f 14-pgvector/docker-compose.yml down",
+    "pgvector": "node 14-pgvector/exemplo.js",
+    "ingest": "node 15-ingestion-pipeline/pipeline.js",
+    "chat": "node 16-conversational-rag/exemplo.js",
+    "stream:server": "node 17-streaming/server.js",
+    "stream:client": "node 17-streaming/client.js",
+    "eval": "node 18-evaluation/avaliar.js",
+    "rerank": "node 13-reranking/comparar.js"
+  }
+}
